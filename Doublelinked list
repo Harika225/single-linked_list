@@ -1,0 +1,110 @@
+class Student:
+    def __init__(self, name, age,height,address):
+        self.sno = None
+        self.name = name
+        self.age = age
+        self.height=height
+        self.address=address
+        self.next = None
+        self.prev = None
+
+    def display_info(self):
+        print(f"{self.sno}. Name: {self.name}, Age: {self.age}, Height:{self.height} Address:{self.address}")
+
+class StudentList:
+    def __init__(self):
+        self.head = None
+        self.tail=None
+
+    def add_student(self, name, age , height, address = None):
+        new_student = Student(name, age,height,address)
+        if not self.head:
+            new_student.sno = 1
+            self.head = new_student
+            self.tail=new_student
+        else:
+            current = self.head
+            while current.next:
+                current = current.next
+
+            new_student.sno = current.sno + 1
+            current.next = new_student
+            new_student.prev = current
+            self.tail=new_student
+
+    def delete_student(self, name):
+        current = self.head
+        previous = None
+        while current and current.name != name:
+            previous = current
+            current = current.next
+        if current:
+            if previous:
+                previous.next = current.next
+                if current.next:
+                    current.next.prev = previous
+                else:
+                    self.tail=previous  
+            else:
+                self.head = current.next
+            del current
+        else:
+            print(f"Student with name {name} not found.")
+
+    def display_students(self):
+        current = self.head
+        print("------------------------------------------")
+        while current:
+            current.display_info()
+            current = current.next
+        print("------------------------------------------")
+
+    def find_student(self, name):
+        current = self.head
+        while current: 
+            if current.name != name:
+                current = current.next
+            else:
+                current.display_info()
+                break
+            
+
+# # Example usage
+student_list = StudentList()
+student_list.add_student("Alice", 20, 150)
+student_list.add_student("Bob", 22, 140)
+student_list.add_student("Charlie", 22, 130)
+# student_list.display_students()
+# student_list.delete_student("Alice")
+# student_list.display_students()# Example usage
+# student_list.delete_student("Charlie")
+# student_list.display_students()# Example usage
+# student_list.delete_student("Hari")
+# student_list.display_students()# Example usage
+
+while True:
+    print("MENU")
+    print("1. Add Student")
+    print("2. Delete Student")
+    print("3. Display Students")
+    print("4. Find student")
+    print("5. Exit")
+    choice = input("Enter your choice (1-5): ")
+    if choice == '1':
+        name = input("Enter student name: ")
+        age = int(input("Enter student age: "))
+        height=int(input("enter student height:"))
+        address=input("enter student address:")
+        student_list.add_student(name, age, height, address)
+    elif choice == '2':
+        name = input("Enter student name to delete: ")
+        student_list.delete_student(name)
+    elif choice == '3':
+        student_list.display_students()
+    elif choice == '4':
+        name=input("enter student name:")
+        student_list.find_student(name)
+    elif choice =='5':
+        break
+
+    
